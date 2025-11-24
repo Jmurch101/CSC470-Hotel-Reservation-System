@@ -199,5 +199,5 @@ This project is created for educational purposes as part of a school assignment.
 
 ---
 
-**Course:** CSC470 - Object-Oriented Analysis and Design  
+**Course:** CSC470 - Software Engineering  
 **Project Type:** Hotel Reservation Management System
