@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ophelia's Oasis Hotel Management</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato&display=swap');
+
+        :root {
+            --bg-dark-brown: #2a1f1f;
+            --container-bg-start: #1e2c3e;
+            --container-bg-end: #0f161f;
+            --input-bg: #f3e9d2;
+            --text-color: #f3e9d2;
+            --input-text-color: #3d2b1f;
+            --button-bg: #2c3e50;
+            --border-color: rgba(243, 233, 210, 0.4);
+            --border-radius-main: 25px;
+            --border-radius-input: 15px;
+            --box-shadow: 0 10px 20px rgba(0,0,0,0.2), inset 0 0 15px rgba(0,0,0,0.5);
+            --font-header: 'Cinzel', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            margin: 0;
+            background-color: var(--bg-dark-brown);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        #root {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .app-container {
+            background: linear-gradient(to bottom, var(--container-bg-start), var(--container-bg-end));
+            border-radius: var(--border-radius-main);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+            border: 2px solid rgba(243, 233, 210, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            text-align: center;
+        }
+        
+        h2, h3 {
+            font-family: var(--font-header);
+            color: var(--text-color);
+            margin: 0 0 0.5rem 0;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+             border-bottom: 1px solid var(--border-color);
+             padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            margin-bottom: 0.4rem;
+            text-align: left;
+        }
+
+        label {
+            margin-left: 0.5rem;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        input {
+            background-color: var(--input-bg);
+            border: 1px solid #c8bca9;
+            border-radius: var(--border-radius-input);
+            padding: 0.5rem 0.75rem;
+            color: var(--input-text-color);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            width: 100%;
+        }
+        
+        select, textarea {
+            background-color: var(--input-bg);
+            border: 1px solid #c8bca9;
+            border-radius: var(--border-radius-input);
+            padding: 0.5rem 0.75rem;
+            color: var(--input-text-color);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            width: 100%;
+        }
+        
+        textarea {
+            resize: vertical;
+        }
+        
+        button {
+            background: var(--button-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            width: 100%;
+            margin-top: 0.25rem;
+        }
+        
+        button:hover {
+            background: var(--container-bg-start);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+            border-color: var(--text-color);
+        }
+
+        .button-secondary {
+            background: transparent;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.9rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .form-grid-dates {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .rate-card {
+            background: rgba(0,0,0,0.2);
+            border-radius: var(--border-radius-input);
+            padding: 1rem;
+            margin-top: 1rem;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+        .rate-card h3 {
+            margin-top: 0;
+            color: var(--text-color);
+        }
+        .rate-card .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .report-controls, .manage-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .report-display {
+            margin-top: 2rem;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-input);
+            padding: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 0.75rem 0.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        th {
+            font-family: var(--font-header);
+            font-weight: bold;
+        }
+        
+        tfoot tr {
+            font-weight: bold;
+        }
+
+        tfoot td {
+            border-bottom: none;
+        }
+
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
